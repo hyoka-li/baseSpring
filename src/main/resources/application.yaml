@@ -1,0 +1,25 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /admin
+
+spring:
+  application:
+    name: baseSpring
+  datasource:
+    url: jdbc:mysql://localhost:3306/yyhxytest?useUnicode=true&characterEncoding=UTF-8&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=Asia/Shanghai&allowMultiQueries=true
+    username: root
+    password: 123456
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+logging:
+  config: classpath:logback-spring.xml
+  level:
+    com.example.basespring: TRACE    # 你的应用包设置为DEBUG
+    com.example.basespring.controller: TRACE     # 控制器层INFO
+    com.example.basespring.service: TRACE       # 服务层DEBUG
+    com.example.basespring.mapper: TRACE        # Mapper层DEBUG
+    org.springframework.web: TRACE
